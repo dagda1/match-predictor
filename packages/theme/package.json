@@ -8,29 +8,30 @@
     "build": "vite build",
     "dev": "vite --host --port 7000",
     "test": "cross-env NODE_ENV=test vitest",
-    "test:ci": "cross-env CI=true NODE_ENV=test vitest --run"
+    "test:ci": "cross-env CI=true NODE_ENV=test vitest --run",
+    "lint": "oxlint ./src --fix && oxfmt ./src"
   },
   "devDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "7.3.9",
-    "@mui/material": "7.3.9",
-    "@mui/system": "7.3.9",
-    "@mui/utils": "7.3.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-router": "7.13.2"
+    "@mui/icons-material": "9.6.0",
+    "@mui/material": "9.6.0",
+    "@mui/system": "9.6.0",
+    "@mui/utils": "9.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.5"
   },
   "peerDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@mui/icons-material": "7.3.9",
-    "@mui/material": "7.3.9",
-    "@mui/system": "7.3.9",
-    "@mui/utils": "7.3.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-router": "7.13.2"
+    "@mui/icons-material": "9.6.0",
+    "@mui/material": "9.6.0",
+    "@mui/system": "9.6.0",
+    "@mui/utils": "9.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.5"
   },
   "volta": {
     "extends": "../../package.json"

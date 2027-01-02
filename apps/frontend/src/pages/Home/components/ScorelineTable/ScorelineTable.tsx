@@ -9,8 +9,8 @@ import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
 
 import type { Scoreline } from '~/api/types';
+import type { ModelVariant } from '~/pages/Home/components/ModelProbBars/ModelProbBars';
 
-import type { ModelVariant } from '../ModelProbBars/ModelProbBars';
 import { getChipSx, sx } from './styles';
 
 interface Props {

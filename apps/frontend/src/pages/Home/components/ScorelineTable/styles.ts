@@ -1,6 +1,6 @@
 import type { SxProps, Theme } from '@mui/material/styles';
 
-import type { ModelVariant } from '../ModelProbBars/ModelProbBars';
+import type { ModelVariant } from '~/pages/Home/components/ModelProbBars/ModelProbBars';
 
 function getChipColor(theme: Theme, variant: ModelVariant): string {
   return variant === 'ml' ? theme.palette.primary.main : theme.palette.warning.main;
@@ -8,6 +8,18 @@ function getChipColor(theme: Theme, variant: ModelVariant): string {
 
 function getChipAccentBg(theme: Theme, variant: ModelVariant): string {
   return variant === 'ml' ? theme.palette.primary.dark : theme.palette.warning.dark;
+}
+
+function getChipBg(theme: Theme, index: number, variant: ModelVariant): string {
+  if (index === 0) {
+    return getChipColor(theme, variant);
+  }
+
+  return index < 3 ? getChipAccentBg(theme, variant) : theme.palette.action.hover;
+}
+
+function getChipTextColor(theme: Theme, index: number, variant: ModelVariant): string {
+  return index < 3 ? theme.palette.getContrastText(getChipBg(theme, index, variant)) : theme.palette.text.secondary;
 }
 
 export const sx: Record<string, SxProps<Theme>> = {
@@ -35,21 +47,13 @@ export const sx: Record<string, SxProps<Theme>> = {
 
 export function getChipSx(index: number, variant: ModelVariant): SxProps<Theme> {
   return (theme: Theme) => {
-    const defaultBg = theme.palette.action.hover;
-    const defaultColor = theme.palette.text.secondary;
-
     return {
       fontWeight: 600,
       fontFeatureSettings: "'tnum'",
       fontSize: '0.74rem',
       height: 24,
-      bgcolor: index === 0 ? getChipColor(theme, variant) : index < 3 ? getChipAccentBg(theme, variant) : defaultBg,
-      color:
-        index === 0
-          ? theme.palette.getContrastText(getChipColor(theme, variant))
-          : index < 3
-            ? theme.palette.getContrastText(getChipAccentBg(theme, variant))
-            : defaultColor,
+      bgcolor: getChipBg(theme, index, variant),
+      color: getChipTextColor(theme, index, variant),
     };
   };
 }

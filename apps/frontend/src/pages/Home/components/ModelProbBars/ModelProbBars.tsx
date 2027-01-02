@@ -1,7 +1,8 @@
 import Box from '@mui/material/Box';
 import Typography from '@mui/material/Typography';
 
-import { ProbBar } from '../ProbBar/ProbBar';
+import { ProbBar } from '~/pages/Home/components/ProbBar/ProbBar';
+
 import { sx } from './styles';
 
 interface AnimProbs {

@@ -7,7 +7,7 @@ import { NavLink } from 'react-router';
 
 import { MaxWidthContainer } from '../MaxWidthContainer/MaxWidthContainer';
 import { ThemeSwitcherIconButton } from '../ThemeSwitcherIconButton';
-import { sx, navLinkSx } from './styles';
+import { navLinkSx, sx } from './styles';
 
 export interface NavLinkItem {
   label: string;
@@ -29,13 +29,7 @@ export function TopNav({ navLinks = [] }: TopNavProps): JSX.Element {
           {navLinks.length > 0 && (
             <Stack direction="row" spacing={0.5} sx={sx.navLinks}>
               {navLinks.map((link) => (
-                <Button
-                  key={link.to}
-                  component={NavLink}
-                  to={link.to}
-                  size="small"
-                  sx={navLinkSx}
-                >
+                <Button key={link.to} component={NavLink} to={link.to} size="small" sx={navLinkSx}>
                   {link.label}
                 </Button>
               ))}

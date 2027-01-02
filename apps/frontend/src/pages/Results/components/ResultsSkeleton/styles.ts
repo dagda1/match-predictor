@@ -12,6 +12,9 @@ export const sx: Record<string, SxProps<Theme>> = {
     px: { xs: 2, sm: 4 },
     py: { xs: 1.5, sm: 2 },
   },
+  summaryRow: {
+    justifyContent: 'center',
+  },
   matchCard: {
     px: { xs: 2, sm: 4 },
     py: { xs: 2, sm: 3 },

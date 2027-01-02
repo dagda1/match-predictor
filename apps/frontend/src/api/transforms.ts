@@ -1,9 +1,4 @@
-import type {
-  ApiMatchResult,
-  ApiResultsResponse,
-  MatchResult,
-  ResultsResponse,
-} from './types';
+import type { ApiMatchResult, ApiResultsResponse, MatchResult, ResultsResponse } from './types';
 
 function toMatchResult(api: ApiMatchResult): MatchResult {
   if (

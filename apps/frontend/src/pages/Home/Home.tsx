@@ -33,11 +33,7 @@ export function Home(): JSX.Element {
   return (
     <Container maxWidth="md" sx={sx.container}>
       <Stack spacing={{ xs: 2, sm: 3 }}>
-        {teamsError && (
-          <Alert severity="error">
-            Failed to load teams: {teamsError.message}
-          </Alert>
-        )}
+        {teamsError && <Alert severity="error">Failed to load teams: {teamsError.message}</Alert>}
         <TeamSelectionCard
           home={home}
           away={away}

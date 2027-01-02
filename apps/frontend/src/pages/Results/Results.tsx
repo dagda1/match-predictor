@@ -56,7 +56,7 @@ export function Results(): JSX.Element {
     <Container maxWidth="md" sx={sx.container}>
       <Stack spacing={{ xs: 2, sm: 3 }}>
         <Paper sx={sx.weekPicker}>
-          <Stack direction="row" alignItems="center" justifyContent="space-between">
+          <Stack direction="row" sx={sx.weekPickerRow}>
             <IconButton
               disabled={!data.earlierMatchDate}
               onClick={() => navigateToDate(data.earlierMatchDate!)}
@@ -88,7 +88,7 @@ export function Results(): JSX.Element {
 
         {data.summary.mlTotal > 0 && (
           <Paper sx={sx.summaryCard}>
-            <Stack direction="row" spacing={{ xs: 2, sm: 4 }} justifyContent="center">
+            <Stack direction="row" spacing={{ xs: 2, sm: 4 }} sx={sx.summaryRow}>
               <Box sx={sx.headerCenter}>
                 <Typography variant="body2" sx={sx.summaryValue}>
                   {data.summary.mlCorrect}/{data.summary.mlTotal}
@@ -112,14 +112,12 @@ export function Results(): JSX.Element {
 
         {data.matches.length === 0 ? (
           <Paper sx={sx.emptyState}>
-            <Typography variant="body1" sx={sx.emptyText}>
+            <Typography variant="body1" sx={sx.emptyText} data-testid={seasonEnded ? 'season-ended' : 'no-matches'}>
               {seasonEnded ? `The ${data.season.name} season has ended` : 'No matches this week'}
             </Typography>
           </Paper>
         ) : (
-          [...matchDays.entries()].map(([date, matches]) =>
-            <MatchDayGroup key={date} date={date} matches={matches} />
-          )
+          [...matchDays.entries()].map(([date, matches]) => <MatchDayGroup key={date} date={date} matches={matches} />)
         )}
       </Stack>
     </Container>

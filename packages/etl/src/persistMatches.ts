@@ -1,4 +1,5 @@
 import type { Client } from 'pg';
+
 import type { MatchInfo } from './matchSchema';
 
 export const MATCH_COLUMN_FIELDS = {
@@ -56,8 +57,7 @@ function buildBatchInsert(rowCount: number): string {
     valueGroups.push(`(${placeholders.join(', ')})`);
   }
 
-  const updateAssignments = MATCH_COLUMNS
-    .filter((column) => column !== 'id')
+  const updateAssignments = MATCH_COLUMNS.filter((column) => column !== 'id')
     .map((column) => `${column} = EXCLUDED.${column}`)
     .join(', ');
 

@@ -1,8 +1,8 @@
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-import { assert } from '@cutting/assert';
 import { Signer } from '@aws-sdk/rds-signer';
+import { assert } from '@cutting/assert';
 import { Client } from 'pg';
 
 interface DbConfig {
@@ -62,9 +62,7 @@ export async function createClient(): Promise<Client> {
     database: config.database,
     password,
     port: 5432,
-    ssl: config.sslmode === 'disable'
-      ? false
-      : { ca: loadRdsCaBundle(), rejectUnauthorized: true },
+    ssl: config.sslmode === 'disable' ? false : { ca: loadRdsCaBundle(), rejectUnauthorized: true },
   });
 
   await client.connect();

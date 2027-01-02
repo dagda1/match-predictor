@@ -6,8 +6,8 @@ import Typography from '@mui/material/Typography';
 
 import type { MatchResult } from '~/api/types';
 import { ModelProbBars } from '~/pages/Home/components/ModelProbBars/ModelProbBars';
+import { PredictionChips } from '~/pages/Results/components/PredictionChips/PredictionChips';
 
-import { PredictionChips } from '../PredictionChips/PredictionChips';
 import { cardSx, sx } from './styles';
 
 function pct(v: number): string {
@@ -24,7 +24,7 @@ export function MatchResultCard({ match }: Readonly<MatchResultCardProps>): JSX.
 
   return (
     <Paper sx={cardSx(bothCorrect, bothWrong)}>
-      <Stack direction="row" justifyContent="space-between" alignItems="flex-start" sx={sx.header}>
+      <Stack direction="row" sx={sx.header}>
         {match.played ? (
           <Typography variant="h6" sx={sx.score}>
             {match.homeTeam}{' '}
@@ -45,9 +45,7 @@ export function MatchResultCard({ match }: Readonly<MatchResultCardProps>): JSX.
           </Typography>
         )}
 
-        {match.played && (
-          <PredictionChips mlCorrect={match.ml.correct} poissonCorrect={match.poisson.correct} />
-        )}
+        {match.played && <PredictionChips mlCorrect={match.ml.correct} poissonCorrect={match.poisson.correct} />}
       </Stack>
 
       <Stack direction="row" spacing={{ xs: 2, sm: 3 }} sx={sx.predictedScores}>

@@ -15,7 +15,7 @@ export function ResultsSkeleton(): JSX.Element {
         </Paper>
 
         <Paper sx={sx.summary}>
-          <Stack direction="row" spacing={4} justifyContent="center">
+          <Stack direction="row" spacing={4} sx={sx.summaryRow}>
             <Skeleton variant="text" width={60} height={28} />
             <Skeleton variant="text" width={60} height={28} />
           </Stack>

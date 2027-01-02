@@ -4,8 +4,8 @@ import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
 import type { PredictResponse } from '~/api/types';
+import { ScorelineTable } from '~/pages/Home/components/ScorelineTable/ScorelineTable';
 
-import { ScorelineTable } from '../ScorelineTable/ScorelineTable';
 import { sx } from './styles';
 
 interface Props {

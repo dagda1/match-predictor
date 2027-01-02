@@ -1,5 +1,4 @@
-import type { PaletteOptions } from '@mui/material/styles';
-import type { TypographyVariantsOptions } from '@mui/material/styles';
+import type { PaletteOptions, TypographyVariantsOptions } from '@mui/material/styles';
 import deepmerge from '@mui/utils/deepmerge';
 
 import { DEFAULT_FONT_FAMILY, DEFAULT_HTML_FONT_SIZE } from '../constants';

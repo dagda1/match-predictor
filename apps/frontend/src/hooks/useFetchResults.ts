@@ -2,8 +2,8 @@ import type { UseSuspenseQueryResult } from '@tanstack/react-query';
 import { useSuspenseQuery } from '@tanstack/react-query';
 import xior from 'xior';
 
-import type { ApiResultsResponse, ResultsResponse } from '~/api/types';
 import { toResultsResponse } from '~/api/transforms';
+import type { ApiResultsResponse, ResultsResponse } from '~/api/types';
 
 const api = xior.create({ baseURL: '/api' });
 

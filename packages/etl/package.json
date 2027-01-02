@@ -8,24 +8,25 @@
     "test": "vitest",
     "test:ci": "vitest run",
     "fetch-data": "tsx scripts/fetch-data.ts",
-    "parse": "tsx scripts/parse-all.ts"
+    "parse": "tsx scripts/parse-all.ts",
+    "lint": "oxlint ./src --fix && oxfmt ./src"
   },
   "dependencies": {
-    "@aws-sdk/client-s3": "^3.1019.0",
-    "@aws-sdk/client-sns": "^3.1019.0",
-    "@aws-sdk/client-sqs": "^3.1019.0",
-    "@aws-sdk/rds-signer": "^3.1019.0",
-    "pg": "^8.13.1"
+    "@aws-sdk/client-s3": "^3.1198.0",
+    "@aws-sdk/client-sns": "^3.1198.0",
+    "@aws-sdk/client-sqs": "^3.1198.0",
+    "@aws-sdk/rds-signer": "^3.1198.0",
+    "pg": "^8.23.1"
   },
   "devDependencies": {
-    "@types/aws-lambda": "^8.10.150",
-    "@types/pg": "^8.11.10",
-    "zod": "^4.3.6",
-    "date-fns": "^4.1.0"
+    "@types/aws-lambda": "^8.10.166",
+    "@types/pg": "^8.23.1",
+    "zod": "^4.6.7",
+    "date-fns": "^4.4.0"
   },
   "peerDependencies": {
-    "zod": "^4.3.6",
-    "date-fns": "^4.1.0"
+    "zod": "^4.6.7",
+    "date-fns": "^4.4.0"
   },
   "volta": {
     "extends": "../../package.json"

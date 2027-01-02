@@ -1,6 +1,5 @@
-import { access, readFile, mkdir, writeFile } from 'fs/promises';
+import { access, mkdir, readFile, writeFile } from 'fs/promises';
 import { join } from 'path';
-
 import { z } from 'zod';
 
 import type { MatchInfo } from '../src/matchSchema';
@@ -34,7 +33,7 @@ const force = process.argv.includes('--force');
 
 async function fetchSeason(season: string): Promise<void> {
   const existing = force ? [] : await loadExisting(season);
-  const existingIds = new Set(existing.map((m) => m.id));
+  const existingIds = new Set(existing.map((match) => match.id));
 
   console.log(`\n${season} season: ${existing.length} existing matches`);
 

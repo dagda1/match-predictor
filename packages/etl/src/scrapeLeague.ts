@@ -73,14 +73,14 @@ export async function scrapeSeason(season: string): Promise<SeasonSummary> {
     firstMatchDate: dates[0],
     lastMatchDate: dates[dates.length - 1],
     ended: data.dates.every((entry) => entry.isResult),
-    teams: Object.values(data.teams).map((team) => team.title).sort(),
+    teams: Object.values(data.teams)
+      .map((team) => team.title)
+      .sort(),
   };
 }
 
 export async function scrapeLeagueMatchIds(season: string, existingIds: Set<string>): Promise<string[]> {
   const data = await fetchLeagueData(season);
 
-  return data.dates
-    .filter((entry) => entry.isResult && !existingIds.has(entry.id))
-    .map((entry) => entry.id);
+  return data.dates.filter((entry) => entry.isResult && !existingIds.has(entry.id)).map((entry) => entry.id);
 }

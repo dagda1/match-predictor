@@ -1,11 +1,10 @@
 {
   "extends": "../../tsconfig-base.json",
   "compilerOptions": {
-    "baseUrl": ".",
     "outDir": "./dist/esm",
     "rootDir": "src",
     "paths": {
-      "~/*": ["src/*"]
+      "~/*": ["./src/*"]
     },
     "noEmit": true
   },

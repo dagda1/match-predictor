@@ -2,7 +2,8 @@ import Box from '@mui/material/Box';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import type { ModelVariant } from '../ModelProbBars/ModelProbBars';
+import type { ModelVariant } from '~/pages/Home/components/ModelProbBars/ModelProbBars';
+
 import { getBarSx, getValueSx, sx } from './styles';
 
 type Outcome = 'homeWin' | 'draw' | 'awayWin';
@@ -25,7 +26,7 @@ export function ProbBar({ label, value, animatedValue, outcome, variant, compact
 
   return (
     <Box sx={compact ? sx.rootCompact : sx.root}>
-      <Stack direction="row" justifyContent="space-between" alignItems="center" sx={sx.labelRow}>
+      <Stack direction="row" sx={sx.labelRow}>
         <Typography variant="body2" noWrap sx={compact ? sx.labelCompact : sx.label}>
           {label}
         </Typography>

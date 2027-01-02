@@ -1,6 +1,6 @@
-import { assert } from '@cutting/assert';
 import { PutObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { SendMessageCommand, SQSClient } from '@aws-sdk/client-sqs';
+import { assert } from '@cutting/assert';
 
 import { createClient } from './db';
 import { scrapeToDb } from './scrapeToDb';

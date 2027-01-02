@@ -42,7 +42,9 @@ function selectColumn(column: string, field: string): string {
 }
 
 const SEASON_MATCHES_SQL = `
-  SELECT ${Object.entries(MATCH_COLUMN_FIELDS).map(([column, field]) => selectColumn(column, field)).join(', ')}
+  SELECT ${Object.entries(MATCH_COLUMN_FIELDS)
+    .map(([column, field]) => selectColumn(column, field))
+    .join(', ')}
   FROM matches
   WHERE season = $1
   ORDER BY date, id

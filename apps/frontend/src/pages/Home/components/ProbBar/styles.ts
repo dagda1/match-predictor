@@ -1,6 +1,6 @@
 import type { SxProps, Theme } from '@mui/material/styles';
 
-import type { ModelVariant } from '../ModelProbBars/ModelProbBars';
+import type { ModelVariant } from '~/pages/Home/components/ModelProbBars/ModelProbBars';
 
 type Outcome = 'homeWin' | 'draw' | 'awayWin';
 
@@ -25,6 +25,8 @@ export const sx: Record<string, SxProps<Theme>> = {
   },
   labelRow: {
     mb: 0.4,
+    justifyContent: 'space-between',
+    alignItems: 'center',
   },
   label: {
     fontWeight: 500,

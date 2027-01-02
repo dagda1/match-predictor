@@ -1,17 +1,16 @@
+import { TestProviders } from '@match-predictor/test-utils';
 import { render, screen } from '@testing-library/react';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { Route, Routes } from 'react-router';
+import { describe, expect, it } from 'vitest';
 
-import type { ApiResultsResponse } from '~/api/types';
-import { App } from '~/App';
+import type { ResultsResponse } from '~/api/types';
 
-function stubResults(response: ApiResultsResponse) {
-  vi.stubGlobal(
-    'fetch',
-    vi.fn(async () => new Response(JSON.stringify(response), { headers: { 'Content-Type': 'application/json' } })),
-  );
-}
+import { Results } from './Results';
 
-function emptyWeek(ended: boolean): ApiResultsResponse {
+const START_DATE = '2027-06-07';
+const END_DATE = '2027-06-13';
+
+function emptyWeek(ended: boolean): ResultsResponse {
   return {
     matches: [],
     summary: { mlCorrect: 0, mlTotal: 0, poissonCorrect: 0, poissonTotal: 0 },
@@ -21,28 +20,31 @@ function emptyWeek(ended: boolean): ApiResultsResponse {
   };
 }
 
+function renderResults(results: ResultsResponse) {
+  render(
+    <TestProviders
+      initialEntries={[`/results/${START_DATE}/${END_DATE}`]}
+      seed={[{ key: ['results', START_DATE, END_DATE], data: results }]}
+    >
+      <Routes>
+        <Route path="results/:startDate/:endDate" element={<Results />} />
+      </Routes>
+    </TestProviders>,
+  );
+}
+
 describe('Results', () => {
-  afterEach(() => {
-    vi.unstubAllGlobals();
+  it('shows the season has ended on a week after the last match of an ended season', () => {
+    renderResults(emptyWeek(true));
+
+    expect(screen.getByTestId('season-ended')).toBeInTheDocument();
+    expect(screen.queryByTestId('no-matches')).not.toBeInTheDocument();
   });
 
-  it('shows the season has ended on a week after the last match of an ended season', async () => {
-    stubResults(emptyWeek(true));
-    window.history.pushState({}, '', '/results/2027-06-07/2027-06-13');
+  it('shows no matches this week when the season has not ended', () => {
+    renderResults(emptyWeek(false));
 
-    render(<App />);
-
-    expect(await screen.findByText('The 2026-27 season has ended')).toBeInTheDocument();
-    expect(screen.queryByText('No matches this week')).not.toBeInTheDocument();
-  });
-
-  it('shows no matches this week when the season has not ended', async () => {
-    stubResults(emptyWeek(false));
-    window.history.pushState({}, '', '/results/2027-06-07/2027-06-13');
-
-    render(<App />);
-
-    expect(await screen.findByText('No matches this week')).toBeInTheDocument();
-    expect(screen.queryByText('The 2026-27 season has ended')).not.toBeInTheDocument();
+    expect(screen.getByTestId('no-matches')).toBeInTheDocument();
+    expect(screen.queryByTestId('season-ended')).not.toBeInTheDocument();
   });
 });

@@ -3,8 +3,9 @@ import Paper from '@mui/material/Paper';
 import Stack from '@mui/material/Stack';
 import Typography from '@mui/material/Typography';
 
-import type { Phase } from '../../hooks/useMatchPrediction';
-import { TeamPicker } from '../TeamPicker/TeamPicker';
+import { TeamPicker } from '~/pages/Home/components/TeamPicker/TeamPicker';
+import type { Phase } from '~/pages/Home/hooks/useMatchPrediction';
+
 import { sx } from './styles';
 
 interface Props {
@@ -17,6 +18,14 @@ interface Props {
   onAwayChange: (team: string | null) => void;
   onPredict: () => void;
   onReset: () => void;
+}
+
+function actionLabel(phase: Phase): string {
+  if (phase === 'simulating') {
+    return 'Simulating\u2026';
+  }
+
+  return phase === 'result' ? 'New prediction' : 'Predict';
 }
 
 export function TeamSelectionCard({
@@ -43,8 +52,22 @@ export function TeamSelectionCard({
       </Typography>
 
       <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={sx.teamStack}>
-        <TeamPicker label="Home team" value={home} onChange={onHomeChange} options={teams} exclude={away} loading={teamsLoading} />
-        <TeamPicker label="Away team" value={away} onChange={onAwayChange} options={teams} exclude={home} loading={teamsLoading} />
+        <TeamPicker
+          label="Home team"
+          value={home}
+          onChange={onHomeChange}
+          options={teams}
+          exclude={away}
+          loading={teamsLoading}
+        />
+        <TeamPicker
+          label="Away team"
+          value={away}
+          onChange={onAwayChange}
+          options={teams}
+          exclude={home}
+          loading={teamsLoading}
+        />
       </Stack>
 
       <Button
@@ -56,7 +79,7 @@ export function TeamSelectionCard({
         sx={isResult ? sx.actionButton : sx.predictButton}
         color="primary"
       >
-        {isSimulating ? 'Simulating\u2026' : isResult ? 'New prediction' : 'Predict'}
+        {actionLabel(phase)}
       </Button>
     </Paper>
   );

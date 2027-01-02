@@ -11,6 +11,13 @@ export const sx: Record<string, SxProps<Theme>> = {
     px: { xs: 2, sm: 4 },
     py: { xs: 2, sm: 3 },
   },
+  weekPickerRow: {
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  summaryRow: {
+    justifyContent: 'center',
+  },
   weekTitle: {
     fontSize: { xs: '1.1rem', sm: '1.35rem' },
   },
@@ -45,8 +52,7 @@ export const sx: Record<string, SxProps<Theme>> = {
     color: (theme: Theme) => theme.palette.text.secondary,
   },
   summaryDivider: {
-    borderColor: (theme: Theme) =>
-      theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)',
+    borderColor: (theme: Theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'),
   },
   emptyState: {
     px: { xs: 2, sm: 4 },

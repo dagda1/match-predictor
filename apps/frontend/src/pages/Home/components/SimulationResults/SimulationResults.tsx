@@ -9,11 +9,11 @@ import Typography from '@mui/material/Typography';
 import useMediaQuery from '@mui/material/useMediaQuery';
 
 import type { PredictResponse } from '~/api/types';
+import { ModelProbBars } from '~/pages/Home/components/ModelProbBars/ModelProbBars';
+import { SimCounter } from '~/pages/Home/components/SimCounter/SimCounter';
+import type { AnimProbs } from '~/pages/Home/hooks/useMatchPrediction';
+import { SIM_TOTAL } from '~/pages/Home/hooks/useMatchPrediction';
 
-import type { AnimProbs } from '../../hooks/useMatchPrediction';
-import { SIM_TOTAL } from '../../hooks/useMatchPrediction';
-import { ModelProbBars } from '../ModelProbBars/ModelProbBars';
-import { SimCounter } from '../SimCounter/SimCounter';
 import { sx } from './styles';
 
 interface Props {

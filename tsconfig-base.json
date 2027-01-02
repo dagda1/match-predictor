@@ -5,16 +5,14 @@
     "declarationMap": true,
     "jsx": "react-jsx",
     "sourceMap": true,
-    "baseUrl": "${configDir}",
     "outDir": "${configDir}/dist/esm",
     "preserveSymlinks": false,
-    "ignoreDeprecations": "6.0",
     "paths": {
       "~/*": ["${configDir}/src/*"],
       "@match-predictor/etl": ["./packages/etl/src/*"],
       "@match-predictor/frontend": ["./apps/frontend/src/*"],
       "@match-predictor/theme": ["./packages/theme/src/*"]
     },
-    "types": ["node", "@cutting/useful-types", "@cutting/useful-types/jsx"]
+    "types": ["node", "@cutting/useful-types", "@cutting/useful-types/jsx", "@testing-library/jest-dom/vitest"]
   }
 }

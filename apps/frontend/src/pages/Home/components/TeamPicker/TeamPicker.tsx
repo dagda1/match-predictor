@@ -11,12 +11,19 @@ interface TeamPickerProps {
   loading?: boolean;
 }
 
-export function TeamPicker({ label, value, onChange, options, exclude, loading }: Readonly<TeamPickerProps>): JSX.Element {
+export function TeamPicker({
+  label,
+  value,
+  onChange,
+  options,
+  exclude,
+  loading,
+}: Readonly<TeamPickerProps>): JSX.Element {
   if (loading) {
     return <Skeleton variant="rounded" height={56} width="100%" animation="wave" />;
   }
 
-  const filtered = options.filter((t) => t !== exclude);
+  const filtered = options.filter((team) => team !== exclude);
 
   return (
     <Autocomplete

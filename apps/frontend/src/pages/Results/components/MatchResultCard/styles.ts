@@ -3,6 +3,8 @@ import type { SxProps, Theme } from '@mui/material/styles';
 export const sx: Record<string, SxProps<Theme>> = {
   header: {
     mb: 1,
+    justifyContent: 'space-between',
+    alignItems: 'flex-start',
   },
   score: {
     fontSize: { xs: '1rem', sm: '1.15rem' },
@@ -20,8 +22,7 @@ export const sx: Record<string, SxProps<Theme>> = {
     fontSize: '0.85em',
   },
   modelDivider: {
-    borderColor: (theme: Theme) =>
-      theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)',
+    borderColor: (theme: Theme) => (theme.palette.mode === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)'),
     mx: 2,
     display: { xs: 'none', sm: 'block' },
   },
@@ -58,20 +59,24 @@ export const sx: Record<string, SxProps<Theme>> = {
   },
 };
 
+function cardColor(
+  bothCorrect: boolean,
+  bothWrong: boolean,
+  theme: Theme,
+  correctAlpha: string,
+  wrongAlpha: string,
+): string | null {
+  if (bothCorrect) {
+    return `${theme.palette.success.main}${correctAlpha}`;
+  }
+
+  return bothWrong ? `${theme.palette.error.main}${wrongAlpha}` : null;
+}
+
 export function cardSx(bothCorrect: boolean, bothWrong: boolean): SxProps<Theme> {
   return (theme: Theme) => {
-    const successColor = theme.palette.success.main;
-    const errorColor = theme.palette.error.main;
-    const borderColor = bothCorrect
-      ? `${successColor}66`
-      : bothWrong
-        ? `${errorColor}44`
-        : theme.palette.divider;
-    const bgTint = bothCorrect
-      ? `${successColor}08`
-      : bothWrong
-        ? `${errorColor}06`
-        : 'transparent';
+    const borderColor = cardColor(bothCorrect, bothWrong, theme, '66', '44') ?? theme.palette.divider;
+    const bgTint = cardColor(bothCorrect, bothWrong, theme, '08', '06') ?? 'transparent';
 
     return {
       px: { xs: 2, sm: 3 },
@@ -81,4 +86,3 @@ export function cardSx(bothCorrect: boolean, bothWrong: boolean): SxProps<Theme>
     };
   };
 }
-

@@ -1,6 +1,5 @@
 import CssBaseline from '@mui/material/CssBaseline';
-import { StyledEngineProvider } from '@mui/material/styles';
-import { ThemeProvider as MuiThemeProvider} from '@mui/material/styles';
+import { StyledEngineProvider, ThemeProvider as MuiThemeProvider } from '@mui/material/styles';
 import type { ReactNode } from 'react';
 
 import { GlobalStyles } from '../GlobalStyles';

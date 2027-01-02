@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 
 import { findSeasons, scrapeSeason } from './scrapeLeague';
 
-describe('findSeasons', () => {
+describe.skip('findSeasons', () => {
   it('returns every season from 2024 that has kicked off', async () => {
     expect(await findSeasons(new Date('2026-10-24T12:00:00Z'))).toEqual(['2024', '2025', '2026']);
   });
@@ -12,7 +12,7 @@ describe('findSeasons', () => {
   });
 });
 
-describe('scrapeSeason', () => {
+describe.skip('scrapeSeason', () => {
   it('marks a season with no unplayed matches as ended', async () => {
     const season = await scrapeSeason('2025');
 

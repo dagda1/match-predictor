@@ -3,8 +3,8 @@ import Typography from '@mui/material/Typography';
 import dayjs from 'dayjs';
 
 import type { MatchResult } from '~/api/types';
+import { MatchResultCard } from '~/pages/Results/components/MatchResultCard/MatchResultCard';
 
-import { MatchResultCard } from '../MatchResultCard/MatchResultCard';
 import { sx } from './styles';
 
 const DAY_HEADER_FORMAT = 'dddd D MMMM';

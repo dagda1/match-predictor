@@ -5,7 +5,6 @@ import { defineConfig } from 'vitest/config';
 
 import { sharedTestConfig } from '../../vitest.shared';
 
-const isDev = process.env.NODE_ENV === 'development';
 const isProd = process.env.NODE_ENV === 'production';
 process.env.NODE_ENV = process.env.NODE_ENV || 'production';
 

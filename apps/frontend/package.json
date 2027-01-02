@@ -8,32 +8,34 @@
     "dev": "vite dev --host --port 3300 -l info",
     "preview": "vite preview --host --port 3300",
     "test": "cross-env NODE_ENV=test vitest",
-    "test:ci": "cross-env NODE_ENV=test vitest --run"
+    "test:ci": "cross-env NODE_ENV=test vitest --run",
+    "lint": "oxlint ./src --fix && oxfmt ./src"
   },
   "dependencies": {
     "@match-predictor/theme": "workspace:*",
-    "@mui/icons-material": "7.3.9",
-    "@tanstack/react-query": "^5.95.2",
-    "dayjs": "^1.11.20",
-    "xior": "^0.8.3"
+    "@mui/icons-material": "9.6.0",
+    "@tanstack/react-query": "^5.109.0",
+    "dayjs": "^1.11.23",
+    "xior": "^0.8.5"
   },
   "devDependencies": {
+    "@match-predictor/test-utils": "workspace:*",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@mui/material": "7.3.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-router": "7.13.2",
-    "recharts": "^3.8.1"
+    "@mui/material": "9.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.5",
+    "recharts": "^3.11.3"
   },
   "peerDependencies": {
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
-    "@mui/material": "7.3.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
-    "react-router": "7.13.2",
-    "recharts": "^3.8.1"
+    "@mui/material": "9.6.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-router": "8.5.5",
+    "recharts": "^3.11.3"
   },
   "volta": {
     "extends": "../../package.json"

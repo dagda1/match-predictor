@@ -18,15 +18,9 @@ export const sx: Record<string, SxProps<Theme>> = {
   predictButton: (theme: Theme) => ({
     py: { xs: 1.2, sm: 1.4 },
     fontSize: { xs: '0.9rem', sm: '1rem' },
-    background:
-      theme.palette.mode === 'dark'
-        ? `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 100%)`
-        : `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 100%)`,
+    background: `linear-gradient(135deg, ${theme.palette.primary.dark} 0%, ${theme.palette.primary.main} 100%)`,
     '&:hover': {
-      background:
-        theme.palette.mode === 'dark'
-          ? `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.light} 100%)`
-          : `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.light} 100%)`,
+      background: `linear-gradient(135deg, ${theme.palette.primary.main} 0%, ${theme.palette.primary.light} 100%)`,
     },
   }),
   actionButton: {
