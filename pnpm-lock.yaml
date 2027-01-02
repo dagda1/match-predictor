@@ -52,8 +52,8 @@ importers:
         version: 4.6.7
     devDependencies:
       '@cutting/oxc-config':
-        specifier: 1.4.0
-        version: 1.4.0(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)
+        specifier: 1.5.0
+        version: 1.5.0(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)
       '@cutting/tsconfig':
         specifier: ^4.46.1
         version: 4.46.1
@@ -481,8 +481,8 @@ packages:
       react: 19.3.1
       react-dom: 19.3.1
 
-  '@cutting/oxc-config@1.4.0':
-    resolution: {integrity: sha512-AcEm97y4uG8qlhDdYId8LYzGAFIX9P+myLTkEvZ6uaPetM4HflT4ddQQrfl5j3oqDNKkaOw/D5LMNz4uLeCBzA==}
+  '@cutting/oxc-config@1.5.0':
+    resolution: {integrity: sha512-FG3KjUDGsWIfteqhJ56wdj/hbCOt5AJz0/LvsuFPB7P8YnnCFe7lzgrxXg0T7+CoRsek5uCwBcoFjm4KwfVZAw==}
 
   '@cutting/tsconfig@4.46.1':
     resolution: {integrity: sha512-6pQ+pJl1kQI6S/R5/vZKEWK4JD1P1SbSAoGvMyXZitB3phbdvq8VF2Afa79JHsuCUIOsNDEvil6Cp77aw/rnrg==}
@@ -4459,7 +4459,7 @@ snapshots:
     transitivePeerDependencies:
       - '@types/react'
 
-  '@cutting/oxc-config@1.4.0(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)':
+  '@cutting/oxc-config@1.5.0(eslint@10.17.0(jiti@2.7.0))(typescript@7.1.2)':
     dependencies:
       eslint-plugin-simple-import-sort: 14.0.0(eslint@10.17.0(jiti@2.7.0))
       eslint-plugin-sonarjs: 4.2.3(eslint@10.17.0(jiti@2.7.0))

@@ -51,7 +51,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@cutting/oxc-config": "1.4.0",
+    "@cutting/oxc-config": "1.5.0",
     "@cutting/tsconfig": "^4.46.1",
     "@cutting/useful-types": "^4.46.1",
     "@playwright/test": "^1.66.1",
