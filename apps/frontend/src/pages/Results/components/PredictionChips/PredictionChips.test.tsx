@@ -15,19 +15,19 @@ function renderChips(props: { mlCorrect: boolean; poissonCorrect: boolean }) {
 describe('PredictionChips', () => {
   it('shows a tick when both predictions are correct', () => {
     renderChips({ mlCorrect: true, poissonCorrect: true });
-    expect(screen.getByText('ML ✓')).toBeInTheDocument();
-    expect(screen.getByText('Poi ✓')).toBeInTheDocument();
+    expect(screen.getByTestId('ml-correct')).toBeInTheDocument();
+    expect(screen.getByTestId('poisson-correct')).toBeInTheDocument();
   });
 
   it('shows a cross when both predictions are wrong', () => {
     renderChips({ mlCorrect: false, poissonCorrect: false });
-    expect(screen.getByText('ML ✗')).toBeInTheDocument();
-    expect(screen.getByText('Poi ✗')).toBeInTheDocument();
+    expect(screen.getByTestId('ml-wrong')).toBeInTheDocument();
+    expect(screen.getByTestId('poisson-wrong')).toBeInTheDocument();
   });
 
   it('renders each model independently', () => {
     renderChips({ mlCorrect: true, poissonCorrect: false });
-    expect(screen.getByText('ML ✓')).toBeInTheDocument();
-    expect(screen.getByText('Poi ✗')).toBeInTheDocument();
+    expect(screen.getByTestId('ml-correct')).toBeInTheDocument();
+    expect(screen.getByTestId('poisson-wrong')).toBeInTheDocument();
   });
 });

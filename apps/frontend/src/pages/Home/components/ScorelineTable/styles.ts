@@ -23,6 +23,9 @@ function getChipTextColor(theme: Theme, index: number, variant: ModelVariant): s
 }
 
 export const sx: Record<string, SxProps<Theme>> = {
+  paper: {
+    bgcolor: 'transparent',
+  },
   headCell: {
     fontWeight: 700,
     color: (theme: Theme) => theme.palette.text.secondary,

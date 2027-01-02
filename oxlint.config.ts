@@ -43,7 +43,14 @@ export default {
         ],
         'match-predictor/no-single-letter-names': 'error',
         'match-predictor/no-styled-outside-styles': 'warn',
+        'match-predictor/prefer-material-react-table': 'error',
         'max-lines': ['warn', { max: 150, skipBlankLines: true, skipComments: true }],
+      },
+    },
+    {
+      files: ['**/*.test.ts', '**/*.test.tsx', '**/*.stories.tsx'],
+      rules: {
+        'match-predictor/prefer-material-react-table': 'off',
       },
     },
     {

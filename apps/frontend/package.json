@@ -12,16 +12,18 @@
     "lint": "oxlint ./src --fix && oxfmt ./src"
   },
   "dependencies": {
+    "@cutting/material-react-table": "5.2.2",
     "@match-predictor/theme": "workspace:*",
     "@mui/icons-material": "9.6.0",
+    "@mui/x-date-pickers": "^9.20.0",
     "@tanstack/react-query": "^5.109.0",
     "dayjs": "^1.11.23",
     "xior": "^0.8.5"
   },
   "devDependencies": {
-    "@match-predictor/test-utils": "workspace:*",
     "@emotion/react": "11.14.0",
     "@emotion/styled": "11.14.1",
+    "@match-predictor/test-utils": "workspace:*",
     "@mui/material": "9.6.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",

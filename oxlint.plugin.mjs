@@ -16,6 +16,14 @@ export default {
       ].join(', '),
       'Avoid single-letter variable names in loops and iteration callbacks. Use descriptive names instead (e.g. `item`, `user`, `entry`).',
     ),
+    'prefer-material-react-table': selectorRule(
+      [
+        'ImportDeclaration[source.value=/^@mui\\/material\\/Table/]',
+        "ImportDeclaration[source.value='@mui/material'] > ImportSpecifier[imported.name=/^Table/]",
+        "JSXOpeningElement[name.name='table']",
+      ].join(', '),
+      'Do not build a table from MUI Table components or a <table> element. Use MaterialReactTable from @cutting/material-react-table.',
+    ),
     'no-styled-outside-styles': selectorRule(
       "VariableDeclarator > CallExpression > CallExpression[callee.name='styled']",
       'Move styled component declarations to a .styles.ts/.styles.tsx file.',
